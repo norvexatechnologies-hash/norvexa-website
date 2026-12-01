@@ -626,3 +626,7 @@ html,body{max-width:100%;overflow-x:clip}
 .as-tool button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .as-submit{width:100%;justify-content:center;margin-bottom:40px}
 @media (max-width:720px){.as-card{padding:20px 16px}.as-tracks{grid-template-columns:1fr}.as-tool{flex-direction:column;align-items:flex-start}.as-tool>div{flex-wrap:wrap}.as-bar{top:64px}}
+.menu>li>a[aria-current=page]{color:var(--ink);background:rgba(29,78,216,.06)}
+@media (max-width:1220px){.menu{gap:0}.menu>li>a,.menu>li>button{padding:10px 7px;font-size:14px}}
+.nav-cta .btn-ghost{display:none}
+@media (min-width:1221px){.menu>li>a,.menu>li>button{padding:10px 11px}}

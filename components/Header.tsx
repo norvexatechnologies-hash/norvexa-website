@@ -25,6 +25,7 @@ export function Header() {
           </Link>
           <nav aria-label="Main">
             <ul className="menu">
+              <li><Link href="/" aria-current={path === '/' ? 'page' : undefined}>Home</Link></li>
               <li>
                 <Link href="/ai-solutions/" aria-haspopup="true">AI solutions <i className="caret" /></Link>
                 <div className="dd" style={{ width: 520 }}>
@@ -62,6 +63,7 @@ export function Header() {
         </div>
       </header>
       <div className={`mobile${open ? ' open' : ''}`}>
+        <Link href="/">Home</Link>
         <Link href="/ai-solutions/">AI solutions</Link>
         <div className="sub">{AI_SOLUTIONS.map((s) => <Link key={s.slug} href={`/ai-solutions/${s.slug}/`}>{s.title}</Link>)}</div>
         <Link href="/services/">Services</Link>
