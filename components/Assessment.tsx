@@ -1,20 +1,15 @@
 'use client';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { ASSESS_ROLES, LEVELS, type Level } from '@/lib/assessments';
 
-/** Candidate assessment for AI-first digital marketing roles. Talks to /api/assessment.php (scoring, storage, HR email). */
+/** Candidate hiring assessment (role + level). Talks to /api/assessment.php (scoring, storage, verdict, HR email). */
 
-type Track = 'intern' | 'fresher' | 'experienced';
 interface Mcq { id: string; q: string; o: { id: string; t: string }[] }
 interface Task { id: string; title: string; q: string }
-interface Session { token: string; email: string; name: string; track: Track; label: string; deadline: number; offset: number; mcq: Mcq[]; tasks: Task[]; tools: string[] }
+interface Session { token: string; email: string; name: string; role: string; level: Level; label: string; deadline: number; offset: number; mcq: Mcq[]; tasks: Task[]; tools: string[] }
 interface Answers { mcq: Record<string, string>; tasks: Record<string, string>; tools: Record<string, number> }
 
-const TRACKS: { id: Track; title: string; desc: string; mins: number }[] = [
-  { id: 'intern', title: 'Internship', desc: 'Students and career-switchers', mins: 30 },
-  { id: 'fresher', title: 'Fresher', desc: '0–1 year of experience', mins: 35 },
-  { id: 'experienced', title: 'Experienced', desc: '1+ years in digital marketing', mins: 45 },
-];
-const LEVELS = ['Never', 'Basic', 'Regular', 'Advanced'];
+const SKILL = ['Never', 'Basic', 'Regular', 'Advanced'];
 const store = {
   get: (k: string) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } },
   set: (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -29,7 +24,9 @@ const post = async (data: Record<string, string>) => {
 
 export function Assessment() {
   const [stage, setStage] = useState<'intro' | 'loading' | 'test' | 'submitting' | 'done' | 'already'>('intro');
-  const [track, setTrack] = useState<Track>('fresher');
+  const [role, setRole] = useState(ASSESS_ROLES[0].slug);
+  const [level, setLevel] = useState<Level>('intern');
+  const R = ASSESS_ROLES.find((r) => r.slug === role) || ASSESS_ROLES[0];
   const [err, setErr] = useState('');
   const [s, setS] = useState<Session | null>(null);
   const [ans, setAns] = useState<Answers>({ mcq: {}, tasks: {}, tools: {} });
@@ -40,21 +37,24 @@ export function Assessment() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    const t = p.get('track');
-    if (t === 'intern' || t === 'internship') setTrack('intern');
-    else if (t === 'fresher' || t === 'experienced') setTrack(t);
+    const r = ASSESS_ROLES.find((x) => x.slug === p.get('role')) || ASSESS_ROLES[0];
+    let l = (p.get('level') || p.get('track') || '') as string;
+    if (l === 'internship') l = 'intern';
+    setRole(r.slug);
+    setLevel((r.levels.find((x) => x.id === l) || r.levels[0]).id);
     ref.current = p.get('ref') || p.get('utm_source') || '';
   }, []);
 
   // autosave answers so a refresh or dropped connection loses nothing
-  useEffect(() => { if (s && stage === 'test') store.set(`nx_assess_${s.email}`, { ans, integrity: integrity.current }); }, [ans, s, stage]);
+  const key = (email: string, r: string) => `nx_assess_${r}_${email}`;
+  useEffect(() => { if (s && stage === 'test') store.set(key(s.email, s.role), { ans, integrity: integrity.current }); }, [ans, s, stage]);
 
   const submit = useCallback(async (auto = false) => {
     if (!s || sent.current) return;
     sent.current = true;
     setStage('submitting');
-    const r = await post({ action: 'submit', email: s.email, token: s.token, answers: JSON.stringify({ ...ans, integrity: { ...integrity.current, auto } }) }).catch(() => ({ status: 0, ok: false } as { status: number; ok?: boolean; error?: string }));
-    if (r.ok || r.error === 'done') { store.del(`nx_assess_${s.email}`); setStage('done'); window.scrollTo({ top: 0 }); return; }
+    const r = await post({ action: 'submit', role: s.role, email: s.email, token: s.token, answers: JSON.stringify({ ...ans, integrity: { ...integrity.current, auto } }) }).catch(() => ({ status: 0, ok: false } as { status: number; ok?: boolean; error?: string }));
+    if (r.ok || r.error === 'done') { store.del(key(s.email, s.role)); setStage('done'); window.scrollTo({ top: 0 }); return; }
     sent.current = false;
     setStage('test');
     setErr('We could not submit your answers. Check your internet connection and press Submit again. Your answers are saved on this device.');
@@ -87,7 +87,7 @@ export function Assessment() {
     e.preventDefault();
     setErr('');
     const f = new FormData(e.currentTarget);
-    const data: Record<string, string> = { action: 'start', track, ref: ref.current };
+    const data: Record<string, string> = { action: 'start', role, level, ref: ref.current };
     f.forEach((v, k) => (data[k] = String(v).trim()));
     if (!data.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '') || !data.consent) { setErr('Please add your name, a valid email and your consent.'); return; }
     data.email = data.email.toLowerCase();
@@ -100,7 +100,7 @@ export function Assessment() {
       return;
     }
     const j = r as unknown as Omit<Session, 'email' | 'offset'> & { now: number };
-    const saved = store.get(`nx_assess_${data.email}`);
+    const saved = store.get(key(data.email, j.role));
     if (saved?.ans) { setAns(saved.ans); integrity.current = saved.integrity || integrity.current; }
     setS({ ...j, email: data.email, offset: j.now - Date.now(), mcq: j.mcq.map((q) => ({ ...q, o: shuffle(q.o) })) });
     setStage('test');
@@ -117,19 +117,26 @@ export function Assessment() {
   if (stage === 'already') return (
     <div className="as-card as-center">
       <span className="eyebrow">Already completed</span>
-      <h2>This email has already completed the assessment.</h2>
-      <p>Each candidate can take it once. Our hiring team has your results and will be in touch if you are shortlisted.</p>
+      <h2>This email has already completed the {R.title} assessment.</h2>
+      <p>Each candidate can take each role&apos;s assessment once. Our hiring team has your results and will be in touch if you are shortlisted.</p>
     </div>
   );
 
   if (!s || stage === 'intro' || stage === 'loading') return (
     <form className="as-card" onSubmit={start} noValidate>
       <h2>Start your assessment</h2>
-      <p className="as-sub">Choose the track that matches you, enter your details and begin. The timer starts as soon as you press Start.</p>
-      <div className="as-tracks" role="radiogroup" aria-label="Track">
-        {TRACKS.map((t) => (
-          <button type="button" key={t.id} role="radio" aria-checked={track === t.id} className={`as-track${track === t.id ? ' on' : ''}`} onClick={() => setTrack(t.id)}>
-            <b>{t.title}</b><span>{t.desc}</span><small>{t.mins} minutes</small>
+      <p className="as-sub">Choose the role and level you are applying for, enter your details and begin. The timer starts as soon as you press Start.</p>
+      <div className="fld">
+        <label htmlFor="as-role">Role*</label>
+        <select id="as-role" value={role} onChange={(e) => { const r = ASSESS_ROLES.find((x) => x.slug === e.target.value)!; setRole(r.slug); setLevel(r.levels.find((x) => x.id === level)?.id || r.levels[0].id); }}>
+          {ASSESS_ROLES.map((r) => <option key={r.slug} value={r.slug}>{r.title}</option>)}
+        </select>
+        <small className="as-hint">{R.blurb}</small>
+      </div>
+      <div className="as-tracks" role="radiogroup" aria-label="Level" style={{ ["--cols" as string]: R.levels.length } as CSSProperties}>
+        {R.levels.map((t) => (
+          <button type="button" key={t.id} role="radio" aria-checked={level === t.id} className={`as-track${level === t.id ? ' on' : ''}`} onClick={() => setLevel(t.id)}>
+            <b>{LEVELS[t.id].title}</b><span>{LEVELS[t.id].desc}</span><small>{t.mins} minutes</small>
           </button>
         ))}
       </div>
@@ -141,7 +148,7 @@ export function Assessment() {
         <div className="fld"><label htmlFor="as-p">Phone / WhatsApp</label><input id="as-p" name="phone" type="tel" autoComplete="tel" /></div>
         <div className="fld"><label htmlFor="as-c">City</label><input id="as-c" name="city" autoComplete="address-level2" /></div>
       </div>
-      {track === 'experienced' && (
+      {level !== 'intern' && level !== 'fresher' && (
         <div className="f2">
           <div className="fld"><label htmlFor="as-y">Years of experience</label><input id="as-y" name="years" inputMode="decimal" /></div>
           <div className="fld"><label htmlFor="as-r">Current role and company</label><input id="as-r" name="current_role" /></div>
@@ -153,9 +160,9 @@ export function Assessment() {
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} aria-hidden="true" />
       <ul className="as-rules">
-        <li><b>One attempt per email.</b> If your connection drops, open this link again with the same email: you&apos;ll continue where you left off, and the timer keeps running.</li>
+        <li><b>One attempt per email for each role.</b> If your connection drops, open this link again with the same email: you&apos;ll continue where you left off, and the timer keeps running.</li>
         <li><b>Part 1, quick questions:</b> answer from your own knowledge.</li>
-        <li><b>Part 2, practical tasks:</b> you may use ChatGPT, Claude or any AI tool, the way you would at work. Show your prompts and your own thinking; we look for judgement, not copy-paste.</li>
+        <li><b>Part 2, practical tasks:</b> you may use ChatGPT, Claude or any AI tool, the way you would at work. Show your prompts and your own thinking; we look for judgement, not copy-paste. Design and video tasks ask for a link to your work (Google Drive with link access, Canva, Figma or unlisted YouTube).</li>
         <li><b>Part 3, your tool stack:</b> rate yourself honestly. We verify it in the interview.</li>
         <li>Answers save automatically and submit when time runs out. Switching tabs is recorded.</li>
       </ul>
@@ -182,7 +189,7 @@ export function Assessment() {
       <section className="as-card">
         <span className="eyebrow">Part 1 of 3</span>
         <h2>Quick questions</h2>
-        <p className="as-sub">{s.mcq.length} questions on AI tools, automation and performance marketing. Pick the best answer.</p>
+        <p className="as-sub">{s.mcq.length} questions. Pick the best answer for each.</p>
         <ol className="as-mcq">
           {s.mcq.map((q) => (
             <li key={q.id}>
@@ -218,14 +225,14 @@ export function Assessment() {
 
       <section className="as-card">
         <span className="eyebrow">Part 3 of 3</span>
-        <h2>Your AI and marketing tool stack</h2>
+        <h2>Your tool stack</h2>
         <p className="as-sub">Advanced means you have built real workflows or campaigns with it. Be honest: we test it live in the interview.</p>
         <div className="as-tools">
           {s.tools.map((tool) => (
             <div className="as-tool" key={tool}>
               <span>{tool}</span>
               <div role="radiogroup" aria-label={tool}>
-                {LEVELS.map((l, v) => (
+                {SKILL.map((l, v) => (
                   <button type="button" key={l} role="radio" aria-checked={(ans.tools[tool] ?? 0) === v} className={(ans.tools[tool] ?? 0) === v ? 'on' : ''}
                     onClick={() => setAns((a) => ({ ...a, tools: { ...a.tools, [tool]: v } }))}>{l}</button>
                 ))}

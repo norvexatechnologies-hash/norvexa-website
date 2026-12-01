@@ -1,0 +1,98 @@
+<?php
+// Graphic Designer question bank. Answer keys live only on the server; loaded by assessment-bank.php.
+if (!defined('NX_ASSESS')) { http_response_code(404); exit; }
+
+return [
+  'label' => 'Graphic Designer',
+  'blurb' => 'Layout, typography, colour, print and digital specs, and AI design tools.',
+  'levels' => [
+    'intern'      => ['minutes' => 45, 'core' => 14, 'adv' => 0],
+    'experienced' => ['minutes' => 60, 'core' => 8, 'adv' => 10],
+  ],
+  'grader' => 'an art director who hires graphic designers for social media, ads, brand and print work. You value clear visual hierarchy, strong typography and colour, correct print and digital specifications, brand consistency, accessibility, and practical, responsible use of AI design tools (Firefly, Midjourney, generative fill) with human craft. For work links, judge the candidate\'s description of choices and tools; you cannot open the link',
+  'dims' => ['Visual craft', 'AI design skills', 'Concept & brand thinking'],
+
+  'mcq' => [
+    // ---- core
+    ['id' => 'g01', 'lvl' => 'core', 'q' => 'A brochure is going to a commercial printer. Which colour mode should the file use?',
+      'o' => ['a' => 'RGB, because it has a wider range of colours and prints more vividly', 'b' => 'CMYK (or the printer\'s specified profile)', 'c' => 'Grayscale, then the printer adds colour from the PDF', 'd' => 'Indexed colour, which keeps the file small for the printer'], 'a' => 'b'],
+    ['id' => 'g02', 'lvl' => 'core', 'q' => 'Which format should the master file of a new logo be in?',
+      'o' => ['a' => 'A high-quality JPG at maximum resolution', 'b' => 'Vector (AI, SVG or EPS) so it scales to any size', 'c' => 'A PNG at 500 px with a transparent background', 'd' => 'The Canva design link, so it can be edited anytime'], 'a' => 'b'],
+    ['id' => 'g03', 'lvl' => 'core', 'q' => 'What resolution should photos be for good-quality print at final size?',
+      'o' => ['a' => '72 PPI, the same as screens', 'b' => 'About 300 PPI', 'c' => '96 PPI, the default for Windows', 'd' => 'Resolution does not matter if the file is large'], 'a' => 'b'],
+    ['id' => 'g04', 'lvl' => 'core', 'q' => 'What is "bleed" in print design?',
+      'o' => ['a' => 'Ink spreading and smudging into the paper during printing', 'b' => 'Artwork extended about 3 mm past the trim edge', 'c' => 'The gutter space between columns in a multi-page layout', 'd' => 'A colour that is too saturated to print accurately'], 'a' => 'b'],
+    ['id' => 'g05', 'lvl' => 'core', 'q' => 'Kerning is…',
+      'o' => ['a' => 'Adjusting the vertical space between lines of text', 'b' => 'Adjusting the space between two specific letters', 'c' => 'The weight of a font', 'd' => 'Adjusting the height of lowercase letters in a font'], 'a' => 'b'],
+    ['id' => 'g06', 'lvl' => 'core', 'q' => 'Which tools create visual hierarchy on a poster?',
+      'o' => ['a' => 'Using one font size for everything so the poster feels calm', 'b' => 'Differences in size, weight, colour and position', 'c' => 'Adding as many images as possible so every product is shown', 'd' => 'Centring every element so the poster looks balanced'], 'a' => 'b'],
+    ['id' => 'g07', 'lvl' => 'core', 'q' => 'For normal-size body text, what minimum contrast ratio does WCAG AA require?',
+      'o' => ['a' => '1.5 : 1', 'b' => '3 : 1', 'c' => '4.5 : 1', 'd' => '10 : 1'], 'a' => 'c'],
+    ['id' => 'g08', 'lvl' => 'core', 'q' => 'Which size fits an Instagram portrait feed post?',
+      'o' => ['a' => '1080×1350 px (4:5)', 'b' => '1920×1080 px (16:9)', 'c' => '1200×627 px', 'd' => '820×312 px'], 'a' => 'a'],
+    ['id' => 'g09', 'lvl' => 'core', 'q' => 'Which file type suits a logo with a transparent background on a website?',
+      'o' => ['a' => 'JPG', 'b' => 'SVG', 'c' => 'PDF', 'd' => 'BMP'], 'a' => 'b'],
+    ['id' => 'g10', 'lvl' => 'core', 'q' => 'What is a sensible rule for fonts in one design?',
+      'o' => ['a' => 'Use a different font for each line to keep the design lively', 'b' => 'Stick to one or two families with clear contrast between them', 'c' => 'Use script or decorative fonts for body text to add personality', 'd' => 'Only use system default fonts so the file opens everywhere'], 'a' => 'b'],
+    ['id' => 'g11', 'lvl' => 'core', 'q' => 'Why does white (negative) space matter?',
+      'o' => ['a' => 'It wastes space that could hold more content or images', 'b' => 'It groups items, improves readability and focuses attention', 'c' => 'It only matters in print, not in digital designs', 'd' => 'It makes the exported file smaller and faster to load'], 'a' => 'b'],
+    ['id' => 'g12', 'lvl' => 'core', 'q' => 'Which prompt is most likely to give a usable AI image for an ad?',
+      'o' => ['a' => '"Make something cool and modern for our AI company\'s Instagram ad, high quality"', 'b' => '"Professional smiling at a laptop in a bright Kochi office, window light, space left for text, 4:5"', 'c' => '"Business, AI, technology, success, futuristic, 8K, ultra detailed, masterpiece, trending"', 'd' => '"Recreate the style of Apple\'s latest ad campaign with our product instead"'], 'a' => 'b'],
+    ['id' => 'g13', 'lvl' => 'core', 'q' => 'Before using an AI-generated image in a client ad, what should you check?',
+      'o' => ['a' => 'Only that it looks good and uses the exact brand colours', 'b' => 'Artefacts, brand fit, rights to any people or logos, and the tool\'s terms', 'c' => 'That it is exported at the largest file size the tool allows for print', 'd' => 'Nothing; AI-generated images are always free for commercial use'], 'a' => 'b'],
+    ['id' => 'g14', 'lvl' => 'core', 'q' => 'What does Auto Layout do in Figma?',
+      'o' => ['a' => 'Generates complete layouts from a text prompt', 'b' => 'Makes frames resize and space their contents automatically', 'c' => 'Exports print-ready PDFs with bleed and crop marks', 'd' => 'Picks a colour palette automatically from the brand logo'], 'a' => 'b'],
+    ['id' => 'g15', 'lvl' => 'core', 'q' => 'What is a layout grid for?',
+      'o' => ['a' => 'Decoration: a background pattern that adds texture', 'b' => 'Aligning elements consistently across a layout', 'c' => 'Making photos sharper when they are scaled up', 'd' => 'Choosing a harmonious colour palette'], 'a' => 'b'],
+    ['id' => 'g16', 'lvl' => 'core', 'q' => 'A client\'s brand guidelines say the logo needs clear space around it. What does that mean?',
+      'o' => ['a' => 'Always place the logo inside a white box', 'b' => 'Keep a minimum empty area around the logo', 'c' => 'Make the logo as large as possible on every design', 'd' => 'Only use the logo on plain white backgrounds'], 'a' => 'b'],
+
+    // ---- advanced
+    ['id' => 'ga01', 'lvl' => 'adv', 'q' => 'Printed brochures came out dull compared with the screen design. What is the most likely cause and fix?',
+      'o' => ['a' => 'The printer used cheap ink; switch to a better printer', 'b' => 'RGB colours outside the CMYK gamut; soft-proof with the printer\'s profile', 'c' => 'The file was too large, so the printer compressed it', 'd' => 'The fonts were not converted to outlines'], 'a' => 'b'],
+    ['id' => 'ga02', 'lvl' => 'adv', 'q' => 'When should you use rich black (e.g. C60 M40 Y40 K100) in print?',
+      'o' => ['a' => 'For all text, including small body text, to make it darker', 'b' => 'For large black areas only; keep small text in 100% K', 'c' => 'Never; always use RGB black (0, 0, 0) instead', 'd' => 'Only on uncoated paper, where black looks grey'], 'a' => 'b'],
+    ['id' => 'ga03', 'lvl' => 'adv', 'q' => 'A design system for a brand mainly gives a team…',
+      'o' => ['a' => 'A single moodboard that sets the overall look and feel', 'b' => 'Shared tokens and reusable components with usage rules', 'c' => 'A shared folder of past designs to copy from', 'd' => 'A list of fonts and colours the brand should avoid'], 'a' => 'b'],
+    ['id' => 'ga04', 'lvl' => 'adv', 'q' => 'Which test best shows a new logo works?',
+      'o' => ['a' => 'It looks impressive on a large poster or billboard', 'b' => 'It still reads in one colour and at favicon size', 'c' => 'Everyone in the office and the client\'s family likes it', 'd' => 'It uses the current trend in gradients and 3D effects'], 'a' => 'b'],
+    ['id' => 'ga05', 'lvl' => 'adv', 'q' => 'You need one key visual in 1:1, 4:5, 9:16 and 1.91:1. Which AI feature saves the most time, and what is the risk?',
+      'o' => ['a' => 'Auto-colourise; the risk is that it changes brand colours', 'b' => 'Generative expand; check edges and distorted objects', 'c' => 'AI upscaling; the risk is that files become too large', 'd' => 'Background removal; the risk is that it deletes the subject'], 'a' => 'b'],
+    ['id' => 'ga06', 'lvl' => 'adv', 'q' => 'How do you keep AI-generated images in one consistent style across a campaign?',
+      'o' => ['a' => 'Use a different AI tool for each image to get variety', 'b' => 'A fixed prompt template with style references and a retouch pass', 'c' => 'Let each designer write their own prompts in their own style', 'd' => 'Avoid AI and use only stock photos from one library'], 'a' => 'b'],
+    ['id' => 'ga07', 'lvl' => 'adv', 'q' => 'A dashboard uses only red and green dots to show status. What is the accessibility problem?',
+      'o' => ['a' => 'None; red and green are universally understood', 'b' => 'Colour-blind users may miss it; add icons or labels', 'c' => 'Red and green clash with most brand palettes', 'd' => 'The dots are too small to print clearly'], 'a' => 'b'],
+    ['id' => 'ga08', 'lvl' => 'adv', 'q' => 'You hand over a landing-page design to developers. What helps most?',
+      'o' => ['a' => 'A flattened JPG of each page at full resolution', 'b' => 'A tidy Figma file with components, variables and exportable assets', 'c' => 'A PDF of the design with notes written in red', 'd' => 'A link to the moodboard and the brand guide'], 'a' => 'b'],
+    ['id' => 'ga09', 'lvl' => 'adv', 'q' => 'Packaging artwork includes a die-cut line. How should it be supplied?',
+      'o' => ['a' => 'Merged into the artwork as a thin black line', 'b' => 'On its own layer as a spot colour set to overprint', 'c' => 'Left out, because the printer draws it for you', 'd' => 'Supplied as a separate JPG next to the artwork'], 'a' => 'b'],
+    ['id' => 'ga10', 'lvl' => 'adv', 'q' => 'Two ad creatives were tested: B had 40% higher CTR but the same conversion rate. What is the right conclusion?',
+      'o' => ['a' => 'B is worse, because the conversion rate did not improve', 'b' => 'B\'s visual earned more clicks, so it likely lowers cost per conversion', 'c' => 'The test is useless, because only one metric changed', 'd' => 'Pick whichever version the client personally prefers'], 'a' => 'b'],
+  ],
+
+  'tasks' => [
+    'intern' => [
+      ['id' => 't1', 'title' => 'Critique and fix', 'q' => 'A Diwali sale poster for a Kochi electronics shop uses 5 different fonts, red text on a green background, a tiny logo in the bottom corner, "Up to 50% off" in the same size as the shop address, and 8 product photos crowded together. List the problems and describe exactly how you would redesign it.',
+        'rubric' => 'Identifies too many fonts, poor contrast/colour clash (also colour-blind issue), weak hierarchy (offer must dominate), logo too small, clutter. Redesign: 1–2 fonts, strong offer headline, clear hierarchy (offer → products → dates → CTA/address), 2–3 hero products, festive but readable palette, white space, correct sizes.'],
+      ['id' => 't2', 'title' => 'Design a post', 'q' => 'Design one Instagram post (1080×1350) announcing Norvexa\'s "Free AI Readiness Checklist". Use any tool (Canva, Figma, Photoshop, AI image tools). Share a view link (Canva, Figma, or Google Drive with link access) and explain your layout, colour and font choices, and any AI prompts you used.',
+        'rubric' => 'Link provided; clear rationale for hierarchy, typography, colour and CTA; correct size; sensible AI use with prompts. You cannot view the link: judge the explanation and completeness. No link = low score.'],
+      ['id' => 't3', 'title' => 'Your toolkit', 'q' => 'Which design and AI tools do you use, and for what? Describe one design you are proud of (with a link if you can) and what you would improve in it now.',
+        'rubric' => 'Specific tools and real use; concrete example with reflection; evidence of hands-on AI design experience.'],
+    ],
+    'experienced' => [
+      ['id' => 't1', 'title' => 'Campaign concept', 'q' => 'Norvexa is launching an AI WhatsApp assistant for clinics and retailers. Describe the campaign key visual idea, colour and type direction, 5 deliverables with exact sizes (social, ads, print), how AI tools fit into production, and how you keep everything consistent across the team.',
+        'rubric' => 'A clear, ownable concept tied to the product benefit; type and colour direction that fits the brand; 5 correct deliverable specs (e.g. 1080×1350, 1080×1920, 1200×627, A4/A5 with bleed); efficient AI-assisted production (variants, generative expand, mockups) with retouching and rights checks; consistency via templates, components, style references.'],
+      ['id' => 't2', 'title' => 'Design an ad', 'q' => 'Design a LinkedIn single-image ad (1200×627) or a 3-slide carousel for "Norvexa AI agents: your 24/7 digital team". Share a view link and explain the concept, hierarchy, type and colour choices, and any AI prompts you used.',
+        'rubric' => 'Link provided; strong concept and headline treatment; clear hierarchy and CTA; correct spec; thoughtful AI use. You cannot view the link: judge the explanation. No link = low score.'],
+      ['id' => 't3', 'title' => 'Fix the print job', 'q' => "A printed brochure came back with these problems:\n1. Photos look blurry\n2. Colours are dull compared with the screen\n3. Text near the edge got cut off\n4. The logo has jagged edges\nExplain the cause of each and how you would set up the file correctly.",
+        'rubric' => '1) low-res images (<300 PPI at size) → use high-res; 2) RGB vs CMYK gamut / no soft-proof → convert with printer profile, adjust; 3) no safe margin / bleed → keep text inside safe area, add 3 mm bleed; 4) raster/low-res logo → use vector. Mentions preflight/PDF/X export.'],
+      ['id' => 't4', 'title' => 'Portfolio', 'q' => 'Share your portfolio link and describe 2–3 projects: the brief, your role, the tools (including AI) and the outcome.',
+        'rubric' => 'Portfolio link present; clear role, process and outcomes; range (social, brand, print, UI); real AI tool experience.'],
+    ],
+  ],
+
+  'tools' => [
+    'Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'Figma', 'Canva', 'Adobe Firefly / Generative Fill', 'Midjourney',
+    'Ideogram / ChatGPT image generation', 'Adobe Lightroom', 'Adobe After Effects', 'Brand kits & design systems',
+  ],
+];

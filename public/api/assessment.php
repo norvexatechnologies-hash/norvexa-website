@@ -1,8 +1,9 @@
 <?php
-// Norvexa AI marketing assessment: candidate API for /careers/assessment/.
-//   POST action=start  → registers the candidate (one attempt per email), returns their questions and deadline.
-//   POST action=submit → scores multiple choice, saves everything, then (optionally) has Claude grade the
-//                        practical answers and emails HR a summary. Results: /api/results.php.
+// Norvexa hiring assessments: candidate API for /careers/assessment/.
+//   POST action=start  → registers the candidate (one attempt per email per role), returns their questions and deadline.
+//                        Params: role (e.g. seo), level (intern | fresher | experienced | executive). Old links send track= only: Digital Marketing.
+//   POST action=submit → scores multiple choice, saves everything, works out the Go / Review / Don't proceed verdict
+//                        (Claude grades the practical answers first when an API key is set) and emails HR. Results: /api/results.php.
 // Settings (optional) in config.php: assess_to, assess_admin_password, anthropic_api_key, assess_model.
 header('Content-Type: application/json');
 header('X-Robots-Tag: noindex');
@@ -19,7 +20,11 @@ $out = function (int $code, array $body) { http_response_code($code); echo json_
 
 $email = strtolower($f('email', 160));
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $out(422, ['ok' => false, 'error' => 'email']);
-$file = nx_record_path($email);
+$role = $f('role', 40) ?: 'digital-marketing';
+$level = $f('level', 20) ?: $f('track', 20);
+if (!isset($bank['roles'][$role])) $out(422, ['ok' => false, 'error' => 'role']);
+$R = $bank['roles'][$role];
+$file = nx_record_path($email, $role);
 $action = $f('action', 10);
 
 /* ------------------------------------------------------------------ start */
@@ -29,22 +34,21 @@ if ($action === 'start') {
   if ($rec && !empty($rec['submitted'])) $out(409, ['ok' => false, 'error' => 'done']);
 
   if (!$rec) {
-    $track = $f('track', 20);
     $name = $f('name', 120);
-    if (!isset($bank['tracks'][$track]) || $name === '' || $f('consent') === '') $out(422, ['ok' => false, 'error' => 'invalid']);
+    if (!isset($R['levels'][$level]) || $name === '' || $f('consent') === '') $out(422, ['ok' => false, 'error' => 'invalid']);
     if (!nx_rate_ok('start', (int)($cfg['assess_per_hour'] ?? 10))) $out(429, ['ok' => false, 'error' => 'rate']);
 
-    $t = $bank['tracks'][$track];
-    $core = array_values(array_filter($bank['mcq'], fn($q) => $q['lvl'] === 'core'));
-    $adv  = array_values(array_filter($bank['mcq'], fn($q) => $q['lvl'] === 'adv'));
+    $t = $R['levels'][$level];
+    $core = array_values(array_filter($R['mcq'], fn($q) => $q['lvl'] === 'core'));
+    $adv  = array_values(array_filter($R['mcq'], fn($q) => $q['lvl'] === 'adv'));
     shuffle($core); shuffle($adv);
     $picked = array_merge(array_slice($core, 0, $t['core']), array_slice($adv, 0, $t['adv']));
     shuffle($picked);
     $now = time();
     $rec = [
-      'id' => substr(sha1($email), 0, 16),
+      'id' => nx_record_id($email, $role),
       'name' => $name, 'email' => $email, 'phone' => $f('phone', 40), 'city' => $f('city', 80),
-      'track' => $track, 'years' => $f('years', 10), 'current_role' => $f('current_role', 160),
+      'role' => $role, 'level' => $level, 'years' => $f('years', 10), 'current_role' => $f('current_role', 160),
       'linkedin' => $f('linkedin', 300), 'portfolio' => $f('portfolio', 300), 'ref' => $f('ref', 80),
       'ip' => explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0],
       'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
@@ -55,13 +59,13 @@ if ($action === 'start') {
     nx_write($file, $rec);
   }
   // existing unfinished attempt → resume with the same questions and the original deadline
-  $byId = array_column($bank['mcq'], null, 'id');
+  $byId = array_column($R['mcq'], null, 'id');
   $mcq = array_map(fn($id) => ['id' => $id, 'q' => $byId[$id]['q'],
     'o' => array_map(fn($k, $v) => ['id' => $k, 't' => $v], array_keys($byId[$id]['o']), $byId[$id]['o'])], $rec['qids']);
-  $tasks = array_map(fn($t) => ['id' => $t['id'], 'title' => $t['title'], 'q' => $t['q']], $bank['tasks'][$rec['track']]);
-  $out(200, ['ok' => true, 'token' => $rec['token'], 'name' => $rec['name'], 'track' => $rec['track'],
-    'label' => $bank['tracks'][$rec['track']]['label'], 'deadline' => $rec['deadline'] * 1000, 'now' => time() * 1000,
-    'mcq' => $mcq, 'tasks' => $tasks, 'tools' => $bank['tools']]);
+  $tasks = array_map(fn($t) => ['id' => $t['id'], 'title' => $t['title'], 'q' => $t['q']], nx_tasks($bank, $rec));
+  $out(200, ['ok' => true, 'token' => $rec['token'], 'name' => $rec['name'], 'role' => nx_role($rec), 'level' => nx_level($rec),
+    'label' => nx_label($bank, $rec), 'deadline' => $rec['deadline'] * 1000, 'now' => time() * 1000,
+    'mcq' => $mcq, 'tasks' => $tasks, 'tools' => $R['tools']]);
 }
 
 /* ----------------------------------------------------------------- submit */
@@ -72,7 +76,7 @@ if ($action === 'submit') {
   $in = json_decode((string)($_POST['answers'] ?? ''), true);
   if (!is_array($in)) $out(422, ['ok' => false, 'error' => 'answers']);
 
-  $byId = array_column($bank['mcq'], null, 'id');
+  $byId = array_column($R['mcq'], null, 'id');
   $mcq = []; $correct = 0;
   foreach ($rec['qids'] as $id) {
     $a = (string)($in['mcq'][$id] ?? '');
@@ -81,9 +85,9 @@ if ($action === 'submit') {
     $mcq[$id] = ['a' => $a, 'ok' => $ok];
   }
   $tasks = [];
-  foreach ($bank['tasks'][$rec['track']] as $t) $tasks[$t['id']] = mb_substr(trim((string)($in['tasks'][$t['id']] ?? '')), 0, 8000);
+  foreach (nx_tasks($bank, $rec) as $t) $tasks[$t['id']] = mb_substr(trim((string)($in['tasks'][$t['id']] ?? '')), 0, 8000);
   $tools = [];
-  foreach ($bank['tools'] as $tool) $tools[$tool] = max(0, min(3, (int)($in['tools'][$tool] ?? 0)));
+  foreach ($R['tools'] as $tool) $tools[$tool] = max(0, min(3, (int)($in['tools'][$tool] ?? 0)));
   $ig = is_array($in['integrity'] ?? null) ? $in['integrity'] : [];
 
   $now = time();
@@ -94,7 +98,8 @@ if ($action === 'submit') {
   $rec['integrity'] = ['tab_switches' => (int)($ig['blur'] ?? 0), 'pastes' => array_map('intval', (array)($ig['pastes'] ?? [])), 'auto_submitted' => !empty($ig['auto'])];
   $rec['scores'] = ['mcq_correct' => $correct, 'mcq_total' => count($rec['qids']),
     'mcq_pct' => count($rec['qids']) ? round($correct / count($rec['qids']) * 100) : 0,
-    'tools_pct' => count($tools) ? round(array_sum($tools) / (3 * count($tools)) * 100) : 0];
+    'tools_pct' => count($tools) ? round(array_sum($tools) / (3 * count($tools)) * 100) : 0, 'overall' => null];
+  $rec['verdict'] = nx_verdict($bank, $rec);
   nx_write($file, $rec);
 
   // reply to the candidate now; grading and email continue in the background
@@ -107,6 +112,7 @@ if ($action === 'submit') {
   $grade = nx_grade($cfg, $bank, $rec);
   if ($grade) $rec['ai'] = $grade;
   $rec['scores']['overall'] = nx_overall($rec);
+  $rec['verdict'] = nx_verdict($bank, $rec);
   nx_write($file, $rec);
   nx_notify($cfg, $bank, $rec);
   exit;

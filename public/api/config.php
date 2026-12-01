@@ -12,4 +12,5 @@ return [
   'assess_admin_password' => '',                        // optional: /api/results.php always offers a sign-in link emailed to assess_to; set this to also allow a password
   'anthropic_api_key' => '',                            // optional: Claude API key, enables AI grading of the practical answers
   'assess_model' => 'claude-opus-5-5',                  // Claude model used for grading
+  'assess_per_hour' => 30,                              // max assessment starts per network per hour (college / office Wi-Fi)
 ];
