@@ -1,4 +1,5 @@
 'use client';
+import { sendPortal } from './Tracking';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { SITE } from '@/lib/site';
@@ -33,6 +34,7 @@ export function ContactForm({ title = 'Book an intro' }: { title?: string }) {
       const lead = { form_name: 'contact', lead_interest: interests.join('|') || 'unspecified', lead_country: String(f.get('country') || ''), lead_budget: String(f.get('budget') || ''), value: 1, currency: 'INR' };
       (w.dataLayer ||= []).push({ event: 'generate_lead', ...lead });
       w.gtag?.('event', 'generate_lead', lead);
+      sendPortal({ event: 'generate_lead', ...lead });
       router.push('/thank-you/');
     } catch { setState('failed'); }
   }

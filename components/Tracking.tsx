@@ -3,7 +3,19 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 type DL = { push: (o: Record<string, unknown>) => void };
-type W = { dataLayer?: DL; gtag?: (...a: unknown[]) => void };
+type Treo = { trackEvent?: (type: string, label?: string, section?: string) => void; trackConversion?: (note: string) => void };
+type W = { dataLayer?: DL; gtag?: (...a: unknown[]) => void; treoAnalytics?: Treo };
+
+/** Forward a named event to the Analytics Portal tracker (comfiti.com). Leads are sent as conversions. */
+export function sendPortal(o: Record<string, unknown>) {
+  const t = (window as unknown as W).treoAnalytics;
+  const { event, ...p } = o as { event?: string } & Record<string, unknown>;
+  if (!t || !event || event === 'virtual_page_view') return;
+  try {
+    if (event === 'generate_lead') t.trackConversion?.(JSON.stringify({ form: p.form_name, interest: p.lead_interest, country: p.lead_country, budget: p.lead_budget }));
+    else t.trackEvent?.(event, String(p.link_text ?? p.cta_text ?? p.percent ?? p.link_url ?? ''), String(p.page_path ?? location.pathname));
+  } catch { /* tracker unavailable */ }
+}
 /** Push to GTM's dataLayer and send the same event to GA4 via gtag (when GA4 is loaded). */
 const dl = (): DL => ({
   push: (o) => {
@@ -11,6 +23,7 @@ const dl = (): DL => ({
     (w.dataLayer ||= [] as unknown as DL).push(o);
     const { event, ...params } = o as { event?: string };
     if (event && event !== 'virtual_page_view') w.gtag?.('event', event, params);
+    sendPortal(o);
   },
 });
 

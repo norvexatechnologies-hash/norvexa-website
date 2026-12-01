@@ -1,4 +1,5 @@
 'use client';
+import { sendPortal } from './Tracking';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { SITE } from '@/lib/site';
 
@@ -36,6 +37,7 @@ export function LeadMagnetForm({ magnet, title, button, extras = [], message, do
       const lead = { form_name: magnet, lead_interest: magnet, lead_country: String(f.get('country') || ''), value: 1, currency: 'INR' };
       (w.dataLayer ||= []).push({ event: 'generate_lead', ...lead });
       w.gtag?.('event', 'generate_lead', lead);
+      sendPortal({ event: 'generate_lead', ...lead });
       setState('done');
     } catch { setState('failed'); }
   }
