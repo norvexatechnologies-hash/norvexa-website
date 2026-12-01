@@ -1,6 +1,6 @@
 <?php
 // Index of the hiring assessments (/careers/assessment/). Each role's questions and answer keys live in
-// assess/<role>.php (blocked from the web). Loaded by assessment.php and results.php; opening this URL returns 404.
+// assess-<role>.php (each returns 404 when opened directly). Loaded by assessment.php and results.php; opening this URL returns 404.
 if (!defined('NX_ASSESS')) { http_response_code(404); exit; }
 
 $levels = [
@@ -13,7 +13,7 @@ $levels = [
 // Order here is the order shown on the Careers page and in the HR dashboard.
 $roles = [];
 foreach (['digital-marketing', 'performance-marketing', 'seo', 'ai-video-editor', 'graphic-designer', 'ai-development', 'ai-marketing-executive'] as $slug) {
-  $roles[$slug] = require __DIR__ . '/assess/' . $slug . '.php';
+  $roles[$slug] = require __DIR__ . '/assess-' . $slug . '.php';
 }
 
 return [

@@ -1,4 +1,4 @@
-/** Hiring assessments shown on /careers/ and /careers/assessment/. Keep minutes and levels in step with public/api/assess/<role>.php. */
+/** Hiring assessments shown on /careers/ and /careers/assessment/. Keep minutes and levels in step with public/api/assess-<role>.php. */
 export type Level = 'intern' | 'fresher' | 'experienced' | 'executive';
 
 export const LEVELS: Record<Level, { title: string; desc: string }> = {

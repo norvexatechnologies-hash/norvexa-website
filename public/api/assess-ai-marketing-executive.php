@@ -3,7 +3,7 @@
 // AI-focused questions and practical tasks. Answer keys live only on the server; loaded by assessment-bank.php.
 if (!defined('NX_ASSESS')) { http_response_code(404); exit; }
 
-$dm = require __DIR__ . '/digital-marketing.php';
+$dm = require __DIR__ . '/assess-digital-marketing.php';
 
 return [
   'label' => 'AI Marketing Executive',
