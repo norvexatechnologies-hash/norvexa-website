@@ -50,7 +50,7 @@ export const orgLd = () => ({
   address: { '@type': 'PostalAddress', streetAddress: 'TBC, 8th Floor, Vismaya, Infopark Phase I, Infopark Rd', addressLocality: 'Kochi', addressRegion: 'Kerala', postalCode: '682042', addressCountry: 'IN' },
   location: OFFICES.map((o) => ({ '@type': 'Place', name: `${o.company} (${o.label})`, address: { '@type': 'PostalAddress', streetAddress: o.address, addressCountry: o.country } })),
   areaServed: ['IN', 'US', 'GB', 'AE', 'CA', 'AU', 'DE', 'EU'],
-  founder: { '@type': 'Person', name: 'Bijo C.B', jobTitle: 'CEO' },
+  founder: { '@type': 'Person', name: 'Jithesh Meethal', jobTitle: 'CEO' },
   sameAs: Object.values(SITE.social),
 });
 

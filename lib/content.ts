@@ -730,8 +730,8 @@ export const LIGHT_BG = ['#f2c811', '#ffcc22', '#62d84e', '#ffb000', '#ffa000'];
 /* PEOPLE: replace placeholders with confirmed leadership details      */
 /* ------------------------------------------------------------------ */
 export const PEOPLE: { name: string; role: string; bio: string; linkedin?: string; photo?: string }[] = [
-  { name: 'Bijo C.B', role: 'CEO', bio: 'Leads company strategy, sales and overall business operations.', photo: '/team/bijo-cb.jpg' },
-  { name: 'Jithesh Meethal', role: 'COO', bio: 'Drives operations, sales and marketing, and international growth.', photo: '/team/jithesh-meethal.jpg' },
+  { name: 'Jithesh Meethal', role: 'CEO', bio: 'Leads company strategy, sales and overall business operations.', photo: '/team/jithesh-meethal.jpg' },
+  { name: 'Bijo C.B', role: 'COO', bio: 'Drives operations, sales and marketing, and international growth.', photo: '/team/bijo-cb.jpg' },
   { name: 'Roopjith VN', role: 'CTO & CFO', bio: 'Leads technology, product engineering and AI, and oversees finance.', photo: '/team/roopjith-vn.jpg' },
   { name: 'Irwin Kudita', role: 'Director, UK', bio: 'Leads UK operations, client partnerships and business development.', photo: '/team/irwin-kudita.jpg' },
   { name: 'Drissia Ahmed Abdulqadar Laashir', role: 'Director, Middle East & Africa', bio: 'Leads growth and partnerships across the Middle East and Africa.', photo: '/team/drissia-laashir.jpg' },
