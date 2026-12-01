@@ -45,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script dangerouslySetInnerHTML={{ __html: `gtag('js',new Date());gtag('config','${SITE.ga4Id}');` }} />
         </>)}
         {SITE.gtmId && <script dangerouslySetInnerHTML={{ __html: gtm(SITE.gtmId) }} />}
+        {/* Analytics Portal Tracker (comfiti.com) */}
+        <script defer src="https://comfiti.com/analytics/tracker.js" data-site-id="TR-TTMETM" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
