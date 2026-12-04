@@ -17,11 +17,11 @@ import { Leadership } from '@/components/Leadership';
 
 export const metadata = {
   ...pageMeta({
-    title: 'Norvexa Technologies | AI Development & Software Company',
+    title: 'Norvexa Technologies | AI & Software Company in Kochi',
     description: 'AI agent development, custom software, web and mobile apps from Norvexa Technologies, Kochi. AI and software partner for India, USA, UK, UAE and Europe.',
     path: '/',
   }),
-  title: { absolute: 'Norvexa Technologies | AI Development & Software Company' },
+  title: { absolute: 'Norvexa Technologies | AI & Software Company in Kochi' },
 };
 
 const d = (i: number) => ['', 'd1', 'd2', 'd3'][i % 4];
@@ -35,14 +35,14 @@ export default function Home() {
         <div className="grid-bg" aria-hidden="true" />
         <div className="wrap hero-in">
           <div>
-            <span className="eyebrow rv">AI development &amp; software company</span>
-            <h1 id="h1" className="rv d1">AI in every part of how your <span className="grad-text">business runs.</span></h1>
-            <p className="lead rv d2">Norvexa designs, builds and runs AI agents, assistants and software around your systems, your rules and your people, for growing companies across the USA, UK, UAE, Europe and beyond.</p>
-            <div className="hero-ctas rv d3">
+            <span className="eyebrow">AI development &amp; software company</span>
+            <h1 id="h1">AI in every part of how your <span className="grad-text">business runs.</span></h1>
+            <p className="lead">Norvexa designs, builds and runs AI agents, assistants and software around your systems, your rules and your people, for growing companies across the USA, UK, UAE, Europe and beyond.</p>
+            <div className="hero-ctas">
               <Link href="/contact/" className="btn btn-primary">Book an intro <span className="arr">→</span></Link>
               <Link href="/ai-solutions/ai-audit/" className="btn btn-ghost">See how the AI audit works</Link>
             </div>
-            <div className="hero-meta rv d3">
+            <div className="hero-meta">
               <div><i>✓</i>Runs on your cloud or servers</div><div><i>✓</i>You own the code &amp; data</div><div><i>✓</i>Human-approved actions</div>
             </div>
           </div>

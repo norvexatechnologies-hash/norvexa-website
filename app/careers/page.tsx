@@ -6,8 +6,8 @@ import { ASSESS_ROLES, LEVELS, assessHref } from '@/lib/assessments';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Careers at Norvexa: AI, Engineering, Marketing & Design Jobs',
-  description: 'Careers at Norvexa in Kochi: AI development, digital and performance marketing, SEO, AI video editing, graphic design and engineering roles. Apply through our online skills assessments.',
+  title: 'Careers: AI, Engineering, Marketing & Design Jobs',
+  description: 'Jobs at Norvexa, Kochi: AI development, marketing, SEO, video, design and engineering roles. Apply through our online skills assessments.',
   path: '/careers/',
 });
 

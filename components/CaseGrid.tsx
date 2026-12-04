@@ -30,6 +30,7 @@ export function CaseGrid({ cases }: { cases: CaseStudy[] }) {
         <p className="cs-count">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</p>
       </div>
 
+      <h2 className="sr-only">Case studies</h2>
       <div className="cs-grid">
         {shown.map((c) => (
           <Link key={c.slug} href={`/case-studies/${c.slug}/`} className={`cs-card ${c.kind}`}>

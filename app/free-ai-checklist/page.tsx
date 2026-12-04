@@ -5,7 +5,7 @@ import { CHECKLIST, CHECKLIST_SCORING } from '@/lib/checklist';
 import Link from 'next/link';
 
 export const metadata = pageMeta({
-  title: 'Free AI Checklist: Where Can AI Save Your Business Time?',
+  title: 'Free AI Checklist for Business Owners',
   description: 'Free 25-point checklist for business owners: find the tasks in enquiries, sales, finance, operations and HR where AI can save your team time. Download the PDF.',
   path: '/free-ai-checklist/',
 });

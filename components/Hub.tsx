@@ -17,7 +17,7 @@ export function Hub() {
           </g>
         ))}
       </svg>
-      <div className="center-node"><img src="/logo-light.png" alt="" width={140} height={30} /></div>
+      <div className="center-node"><img src="/logo-light.png" alt="" width={140} height={31} /></div>
       {pts.map(({ a, x, y, i }) => (
         <div key={i} className="app" style={{ left: `${x}%`, top: `${y}%` }}>
           <b style={{ background: a[1] }}>{a[2]}</b><span>{a[0]}</span>

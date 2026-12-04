@@ -31,7 +31,7 @@ export const AI_SOLUTIONS: Offering[] = [
     slug: 'ai-agents',
     title: 'AI Agents',
     short: 'Agents that run routine processes end to end, with your people making the decisions.',
-    metaTitle: 'AI Agent Development Company',
+    metaTitle: 'AI Agent Development Company in Kochi, India',
     metaDescription:
       'Norvexa builds secure AI agents that read documents, check records, update systems and route approvals, running routine work end to end with humans in control.',
     h1: 'AI agent development that runs your routine processes.',
@@ -67,7 +67,7 @@ export const AI_SOLUTIONS: Offering[] = [
     slug: 'company-assistant',
     title: 'Company AI Assistant',
     short: 'One secure AI workspace for every team, connected to your systems and knowledge.',
-    metaTitle: 'Private Enterprise AI Assistant Development',
+    metaTitle: 'AI Chatbot & WhatsApp Assistant Development',
     metaDescription:
       'A secure, private AI assistant connected to your CRM, ERP, documents and inbox, with team spaces for Sales, Finance, Operations and HR.',
     h1: 'An enterprise AI assistant for your whole company.',
@@ -103,7 +103,7 @@ export const AI_SOLUTIONS: Offering[] = [
     slug: 'ai-apps',
     title: 'AI Apps',
     short: 'Custom software built around your work, with AI inside from day one.',
-    metaTitle: 'AI App Development Company',
+    metaTitle: 'AI App Development Company in Kochi, India',
     metaDescription:
       'Norvexa designs and builds custom AI-powered web and mobile applications, from field-service tools to customer portals, built around how your business operates.',
     h1: 'AI app development built around how you work.',
@@ -181,7 +181,7 @@ export const SERVICES: Offering[] = [
     slug: 'ai-machine-learning',
     title: 'AI & Machine Learning',
     short: 'Generative AI, predictive models and computer vision deployed securely into your workflows.',
-    metaTitle: 'AI & Machine Learning Development Services',
+    metaTitle: 'AI & Machine Learning Development in Kochi',
     metaDescription:
       'Generative AI, LLM applications, predictive analytics, computer vision and MLOps. Norvexa builds secure, production-grade AI and machine learning solutions.',
     h1: 'Generative AI and machine learning development that ships.',
@@ -217,7 +217,7 @@ export const SERVICES: Offering[] = [
     slug: 'web-development',
     title: 'Web Development',
     short: 'Fast, secure, SEO-first websites and web platforms built with Next.js and headless CMS.',
-    metaTitle: 'Web Development Company | Next.js Experts',
+    metaTitle: 'Web Development Company in Kochi | Next.js',
     metaDescription:
       'SEO-first corporate websites, web apps and portals built with Next.js, React, TypeScript and headless CMS, with fast Core Web Vitals and international SEO.',
     h1: 'Web development company building sites that rank and convert.',
@@ -253,7 +253,7 @@ export const SERVICES: Offering[] = [
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     short: 'Native and cross-platform iOS and Android apps with polished UX and secure backends.',
-    metaTitle: 'Mobile App Development Company',
+    metaTitle: 'Mobile App Development Company in Kochi, Kerala',
     metaDescription:
       'Native iOS and Android and cross-platform React Native and Flutter apps, from MVP to enterprise scale, with secure APIs and AI features built in.',
     h1: 'Mobile app development for apps people keep using.',
@@ -289,7 +289,7 @@ export const SERVICES: Offering[] = [
     slug: 'custom-software-development',
     title: 'Custom Software Development',
     short: 'Enterprise systems, ERP and CRM extensions and workflow tools engineered around your processes.',
-    metaTitle: 'Custom Software Development Company',
+    metaTitle: 'Custom Software Development Company in Kochi',
     metaDescription:
       'Custom enterprise software, ERP and CRM extensions, workflow automation, integrations and legacy modernisation, engineered around your business processes.',
     h1: 'Custom software development that fits how you work.',
@@ -325,7 +325,7 @@ export const SERVICES: Offering[] = [
     slug: 'saas-development',
     title: 'SaaS Development',
     short: 'Multi-tenant SaaS products from MVP to scale, with billing, analytics and AI built in.',
-    metaTitle: 'SaaS Development Company',
+    metaTitle: 'SaaS Development Company in Kochi, India',
     metaDescription:
       'End-to-end SaaS product development: discovery, MVP, multi-tenant architecture, subscriptions, analytics and AI features. Built to scale by Norvexa.',
     h1: 'SaaS development from first MVP to global scale.',
@@ -361,7 +361,7 @@ export const SERVICES: Offering[] = [
     slug: 'ecommerce-development',
     title: 'E-commerce Development',
     short: 'High-converting stores and B2B commerce on Shopify, headless and custom platforms.',
-    metaTitle: 'E-commerce Development Company | Shopify',
+    metaTitle: 'E-commerce Development Company in Kochi',
     metaDescription:
       'Shopify, Shopify Plus, headless and B2B e-commerce development with ERP integration, multi-currency payments and AI-powered merchandising.',
     h1: 'E-commerce development built for growth across borders.',
@@ -397,7 +397,7 @@ export const SERVICES: Offering[] = [
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     short: 'Research-led product design and design systems that make complex software feel simple.',
-    metaTitle: 'UI/UX Design Agency for Web & Mobile',
+    metaTitle: 'UI/UX Design Company in Kochi for Web & Mobile',
     metaDescription:
       'User research, UX strategy, UI design, prototyping and design systems for web, mobile and SaaS products. Accessible, conversion-focused design by Norvexa.',
     h1: 'UI/UX design that makes complex software feel simple.',

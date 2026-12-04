@@ -63,6 +63,7 @@ export function AppCostCalculator() {
   return (
     <div className="split" style={{ gridTemplateColumns: '1.15fr .85fr' }}>
       <div className="calc">
+        <h2 className="sr-only">Estimate your project</h2>
         <h3>1. What do you want to build?</h3>{radio('type', TYPES, type, setType)}
         {type === 'mobile' && <><h3>Platforms</h3>{radio('plat', PLAT, plat, setPlat)}</>}
         <h3>2. How big is it?</h3>{radio('size', SIZE, size, setSize)}
