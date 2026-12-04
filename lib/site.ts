@@ -12,7 +12,7 @@ export const SITE = {
   description:
     'Norvexa Technologies is an AI consulting, software engineering and digital transformation partner for businesses in the USA, UK, UAE, Canada, Australia and Europe.',
   social: {
-    linkedin: 'https://www.linkedin.com/in/norvexa-technologies/',
+    linkedin: 'https://www.linkedin.com/company/norvexa-technologies/',
     facebook: 'https://www.facebook.com/norvexatechnologies/',
     instagram: 'https://www.instagram.com/norvexatechnologies/',
     youtube: 'https://www.youtube.com/@norvexatech',
