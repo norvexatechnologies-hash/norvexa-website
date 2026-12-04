@@ -1,3 +1,4 @@
+import { MARKETING_SERVICES, WHATSAPP_CHATBOT } from './growth';
 // All website content lives here so pages stay consistent.
 // Structure mirrors the Sanity schemas in /sanity/schemas, so this file can be
 // replaced by CMS queries without changing the page components.
@@ -5,7 +6,7 @@
 export type Pair = [string, string];
 export type IconKey =
   | 'ai' | 'web' | 'mobile' | 'custom' | 'saas' | 'ecom' | 'uiux' | 'cloud' | 'dx'
-  | 'agent' | 'chat' | 'app' | 'audit';
+  | 'agent' | 'chat' | 'app' | 'audit' | 'up' | 'bolt';
 
 export interface Offering {
   slug: string;
@@ -21,6 +22,17 @@ export interface Offering {
   faqs: Pair[];
   related: string[];
   icon: IconKey;
+  extra?: OfferingExtra;
+}
+
+/** Optional long-form blocks for SEO landing pages (Kochi pages, marketing services). */
+export interface OfferingExtra {
+  sections?: { h: string; p?: string[]; list?: Pair[] }[];
+  pricing?: { h: string; intro: string; rows: [string, string, string][]; note: string };
+  process?: Pair[];
+  cases?: string[];
+  local?: boolean;
+  links?: { label: string; href: string }[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -171,6 +183,7 @@ export const AI_SOLUTIONS: Offering[] = [
     related: ['ai-agents', 'company-assistant', 'digital-transformation'],
     icon: 'audit',
   },
+  WHATSAPP_CHATBOT,
 ];
 
 /* ------------------------------------------------------------------ */
@@ -501,6 +514,7 @@ export const SERVICES: Offering[] = [
     related: ['ai-audit', 'custom-software-development', 'cloud-devops'],
     icon: 'dx',
   },
+  ...MARKETING_SERVICES,
 ];
 
 export const ALL_OFFERINGS = [...AI_SOLUTIONS, ...SERVICES];

@@ -23,6 +23,7 @@ export function Footer() {
             <li><Link href="/technologies/">Technologies</Link></li><li><Link href="/case-studies/">Case studies</Link></li><li><Link href="/app-cost-calculator/">App cost calculator</Link></li><li><Link href="/free-ai-checklist/">Free AI checklist</Link></li><li><Link href="/free-ai-audit/">Free AI audit call</Link></li><li><Link href="/insights/">Insights</Link></li>
             <li><Link href="/careers/">Careers</Link></li><li><Link href="/contact/">Contact</Link></li></ul></div>
           <div><h2 className="h5">Locations</h2><ul>
+            <li><Link href="/kochi/">Kochi, Kerala</Link></li>
             {REGIONS.map((r) => <li key={r.slug}><Link href={`/${r.slug}/`}>{r.name}</Link></li>)}
             <li><Link href="/locations/">All locations</Link></li></ul></div>
         </div>

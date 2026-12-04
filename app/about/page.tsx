@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/PageHero';
 import { Cta } from '@/components/Cta';
 import { JsonLd } from '@/components/JsonLd';
-import { abs } from '@/lib/site';
+import { abs, SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'About Norvexa: Leadership & Global Offices',
@@ -28,6 +28,30 @@ export default function Page() {
               <div className={`card rv ${['', 'd1', 'd2'][i]}`} key={t}><span className="eyebrow">0{i + 1}</span><h2 style={{ fontSize: 24, margin: '16px 0 10px' }}>{t}</h2><p style={{ marginBottom: 0 }}>{p}</p></div>
             ))}
           </div>
+        </div>
+      </section>
+      <section id="company-facts">
+        <div className="wrap split">
+          <div className="rv">
+            <span className="eyebrow">Company facts</span>
+            <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)', margin: '16px 0' }}>Norvexa Technologies at a glance.</h2>
+            <p style={{ color: 'var(--ink2)', fontSize: 17 }}>Norvexa Technologies Pvt. Ltd. is an AI and software development company headquartered at Infopark, Kochi, India. It builds AI agents, company assistants, custom software, web and mobile apps, and provides digital marketing for businesses in India, the Middle East, the UK, Europe and North America.</p>
+          </div>
+          <dl className="facts rv d1">
+            {([
+              ['Legal name', SITE.legalName],
+              ['Type', 'Private limited company'],
+              ['Industry', 'AI development, software development, IT services and digital marketing'],
+              ['Headquarters', 'TBC, 8th Floor, Vismaya, Infopark Phase I, Infopark Rd, Kakkanad, Kochi, Kerala 682042, India'],
+              ['Leadership', 'Jithesh Meethal (CEO), Bijo C.B (COO), Roopjith VN (CTO & CFO)'],
+              ['Group offices', 'India, United Kingdom, Finland, USA and UAE'],
+              ['Services', 'AI agents, company AI assistant, WhatsApp chatbots, custom software, web and mobile apps, SaaS, cloud, SEO and performance marketing'],
+              ['Markets', 'India, UAE and GCC, UK, Europe, USA, Canada and Australia'],
+              ['Website', SITE.url.replace('https://', '')],
+              ['Contact', `${SITE.email} · ${SITE.phone}`],
+            ] as [string, string][]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div><dt>Profiles</dt><dd><a href={SITE.social.linkedin} rel="me">LinkedIn</a> · <a href={SITE.social.facebook} rel="me">Facebook</a> · <a href={SITE.social.instagram} rel="me">Instagram</a> · <a href={SITE.social.youtube} rel="me">YouTube</a></dd></div>
+          </dl>
         </div>
       </section>
       <section className="band" id="people">
